@@ -429,4 +429,44 @@ dem Login erschien der Tab, „Create new page" → „Save Page" erzeugte die
 erste Seite, bestätigt über einen echten `GollumEvent` im Events-Feed.
 
 Direkt danach: die drei vorbereiteten Seiten (Home, Technische Referenz,
-Sitzungsverlauf — dieser Bericht hier, inklusive dieses Abschnitts) gepusht.
+Sitzungsverlauf — dieser Bericht hier, inklusive dieses Abschnitts) gepusht,
+dabei auf ausdrücklichen Wunsch auch der Erzählname im Sitzungsverlauf
+selbst neutralisiert (die Wiki ist genauso öffentlich wie das Repo).
+
+## 16. Zweiter Fund: Personenbezug über einen neuen Weg zurückgekehrt
+
+Nach Abschluss von Abschnitt 15 bat lossgehtgit erneut um „push, commit, merge" und
+die Bestätigung, dass die Sitzung archiviert werden kann. Ein Routine-Check
+zeigte: der Klarname war zurück — über einen Mechanismus, den weder das
+ursprüngliche Runbook noch diese Session vorher bedacht hatte.
+
+**Ursache:** Eine andere Session hatte parallel einen Pull Request
+(„Persistentes Wiki-System als externes Gedächtnis") erstellt — ein
+in-Repo-Gedächtnissystem (`wiki/`-Ordner + `CLAUDE.md`), zu unterscheiden
+von der GitHub-Wiki aus Abschnitt 15. lossgehtgit mergte diesen PR über die
+GitHub-Weboberfläche. **GitHub-Web-Merges verwenden die im Account
+hinterlegte Standard-E-Mail-Adresse, nicht die lokale Git-Konfiguration** —
+und diese Einstellung („Keep my email address private") war noch nicht
+aktiviert. Der Merge-Commit trug deshalb wieder `liv.anderson@icloud.com`
+als Autor-E-Mail, unabhängig davon, dass die lokale Git-Identität längst auf
+`lossgehtgit` umgestellt war. Zusätzlich enthielt die gemergte Datei
+`wiki/overview.md` selbst noch „für lossgehtgit" im Text.
+
+**Vorgehen, konsistent mit Abschnitt 14:** Vor der Ausführung erneut explizit
+nachgefragt statt automatisch zu wiederholen. Nach Bestätigung: Workflow
+pausiert, `wiki/overview.md` neutral umformuliert und unter der Ziel-Identität
+committet, exhaustiver Sweep über den kompletten neuen Stand (nicht nur die
+bekannte Stelle) — fand sonst nichts weiter. Frischer Klon, `git filter-repo`
+diesmal nur mit Mailmap (der Datei-Inhalt war durch den vorherigen Commit
+schon sauber), Verifikation, Force-Push — diesmal ohne Blockade durch den
+Auto-Mode-Klassifikator. Unabhängig über einen komplett neuen Klon
+gegengeprüft: nur noch `lossgehtgit` und `github-actions[bot]` als Autoren,
+kein Klarname mehr. Workflow reaktiviert, Testlauf bestätigt normalen
+Betrieb.
+
+**Empfehlung an lossgehtgit, um eine dritte Wiederholung zu vermeiden:** In den
+GitHub-Kontoeinstellungen unter *Settings → Emails* die Option **„Keep my
+email address private"** aktivieren. Danach verwenden auch künftige
+Web-Merges automatisch die `@users.noreply.github.com`-Adresse statt der
+echten E-Mail — unabhängig davon, welche Session oder welches Tool den
+Merge auslöst.
